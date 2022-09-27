@@ -6,7 +6,7 @@ The following commands exemplify a full run of SCAN2, including cross sample pan
 
 You will need:
 1. the BAM files of interest (your scWGS samples and at least one bulk sample)
-2. BAM files from scWGS data (including a bulk sample) from a completely different individual. These files are necessary to construct a cross-sample panel for filtering indel calls that SCAN2 will make. Sometimes, you might want to call sSNVs and sIDs from these BAM files too, but you definitely need BAM files from a different individual to construct a cross-sample filter.  For our purposes, we used a set of 52 neurons assayed by PTA and scWGS from Luquette et al 2021. 
+2. BAM files from scWGS data (including a bulk sample) from a completely different individual. These files are necessary to construct a cross-sample panel for filtering indel calls that SCAN2 will make. Sometimes, you might want to call sSNVs and sIDs from these BAM files too, but you definitely need BAM files from a different individual to construct a cross-sample filter.  For our purposes, we used a set of 52 neurons assayed by PTA and scWGS from Luquette et al 2022. 
 3. a CSV file (you can title it `panel_meta.csv`) containing the following metadata for each single cell and bulk in #1 and #2: an ID for the donor of each single cell (e.g., one human brain or one unique cell line),  the single cell (or bulk) sample ID as specified in the BAM, and either "PTA", "MDA" or "bulk" for the amplification type. The tags used in the `donor` field can be determined by the user; however, the `sample` tags **MUST** match the `SM:` tag in the associated BAM file. It would look like so for 4 samples: two scWGS from PTA, one scWGS from MDA, and one bulk sample
 ```
 donor,sample,amp
