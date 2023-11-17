@@ -37,7 +37,7 @@ scan2 -d panel config \
 	--dbsnp /path/to/dbsnp/germline/variants.vcf \
 	--shapeit-refpanel /path/to/1000GP_Phase3 \
 	--makepanel-metadata panel_meta.csv \
-	--bulk-bam /path/to/bulk.bam \
+	--bam /path/to/bulk.bam \
 	--bam /path/to/single_cell_1.bam \
 	--bam /path/to/single_cell_2.bam \
 	--bam /path/to/single_cell_3.bam
