@@ -46,15 +46,14 @@ scan2 -d panel validate
 
 scan2 -d panel \
     makepanel --joblimit 300 \
-    --drmaa ' -p park -A park_contrib -c {threads} --mem={resources.mem} -t 12:00:00 -o %logdir/slurm-%A.log' \
+    --slurm --default-resources slurm_account=park_contrib slurm_partition=park runtime=2880\
     --snakemake-args ' --keep-going --max-status-checks-per-second 0.1' # --dryrun' \
 ```
 
 The first command initializes your job and creates a folder called `panel`. The second command configures the entire run (essentially, by creating a file called `panel/scan.yaml` which will contain all of the parameters for this run). The third command will make sure the job has been specified correctly. The fourth command will actually run the job. Note a few things about this command. 
 1. `--joblimit 300` will specify the max number of jobs that will be submitted at once. Here, at most 300 jobs will be submitted at once. You could increase this number, but be wary about how many cores your queue can access.
-2. The string after `--drmaa` will  help submit your jobs to SLURM (our local cluster supports DRMAA, which will manage how those jobs are submitted). **NOTE**: Snakemake's authors now recommend against using DRMAA (and `--drmaa`); instead, `--cluster` should be used. In the commands below, `--cluster` can replace all instances of `--drmaa`.
-3. `-c {threads}` and `--mem={resources.mem}` are crucial. They link up snakemake's resource description with SLURM's sbatch for job runs. 
-4. `-t 12:00:00` gives each job a 12-hour time limit. You could go up to 24 hours (i.e. `-t 24:00:00`), but generally, shorter jobs are scheduled more easily than 24-hour jobs. 
+2. `--slurm` will specify details for submitting your jobs to SLURM. The option `--default-resources` will use the SCAN2 Snakefile's default resources. See https://snakemake.readthedocs.io/en/stable/snakefiles/rules.html for more information on default resources. `slurm_account`, `slurm_partition` and `runtime` determine that all jobs use the particular account, partition, and runtime (in minutes) specified respectively. Log files will automatically be generated in the `.snakemake` file in the `panel` directory. See https://snakemake.readthedocs.io/en/stable/executing/cluster.html for more information on executing jobs on clusters using Snakemake.
+3. `-t 12:00:00` gives each job a 12-hour time limit. You could go up to 24 hours (i.e. `-t 24:00:00`), but generally, shorter jobs are scheduled more easily than 24-hour jobs. 
 
 
 If you want to see the set of operations for the job and not actually execute the operations, you can replace the last command with the following:
@@ -100,14 +99,13 @@ scan2 validate
 
 scan2 run \
 --joblimit 300 \
---drmaa ' -p park -A park_contrib -c {threads} --mem={resources.mem} -t 12:00:00 -o %logdir/slurm-%A.log' \
+--slurm --default-resources slurm_account=park_contrib slurm_partition=park runtime=2880
 ```
 
 To explain some of these steps
 1. `--abmodel-n-cores 10` is suggested for the # of cores to use for fitting the allele balance model. You could go up to 20, but 10 works for our machines much better. 
 2. Note that we specified our `	--regions-file /path/to/panel_regions_300windows.txt` as the regions over which we do GATK mutation calls.
-3. Note the `--drmaa` string
-4. Note that the cross-sample panel that we constructed in Step 1 is provided as `--cross-sample-panel panel/panel/panel.tab.gz`. 
+3. Note that the cross-sample panel that we constructed in Step 1 is provided as `--cross-sample-panel panel/panel/panel.tab.gz`. 
 
 
 ### Step 3: run the signature rescue steps
