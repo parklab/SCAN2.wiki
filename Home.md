@@ -46,7 +46,7 @@ scan2 -d panel validate
 
 scan2 -d panel \
     makepanel --joblimit 300 \
-    --slurm --default-resources slurm_account=park_contrib slurm_partition=park runtime=2880\
+    --slurm --default-resources slurm_account=park_contrib slurm_partition=park runtime=2880 \
     --snakemake-args ' --keep-going --max-status-checks-per-second 0.1' # --dryrun' \
 ```
 
