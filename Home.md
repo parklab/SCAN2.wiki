@@ -2,7 +2,7 @@
 The following commands exemplify a full run of SCAN2, including cross sample panel building and indel calling, on a SLURM cluster.
 
 
-### Prerequesites
+### Prerequisites
 
 You will need:
 1. the BAM files of interest (your scWGS samples and at least one bulk sample)
