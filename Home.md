@@ -46,14 +46,12 @@ scan2 -d panel validate
 
 scan2 -d panel \
     makepanel --joblimit 300 \
-    --slurm --default-resources slurm_account=park_contrib slurm_partition=park runtime=2880 \
-    --snakemake-args ' --keep-going --max-status-checks-per-second 0.1' # --dryrun' \
+    --snakemake-args '--slurm --default-resources slurm_account=park_contrib slurm_partition=park runtime=2880 --keep-going --max-status-checks-per-second 0.1 ' # --dryrun' \
 ```
 
 The first command initializes your job and creates a folder called `panel`. The second command configures the entire run (essentially, by creating a file called `panel/scan.yaml` which will contain all of the parameters for this run). The third command will make sure the job has been specified correctly. The fourth command will actually run the job. Note a few things about this command. 
 1. `--joblimit 300` will specify the max number of jobs that will be submitted at once. Here, at most 300 jobs will be submitted at once. You could increase this number, but be wary about how many cores your queue can access.
-2. `--slurm` will specify details for submitting your jobs to SLURM. The option `--default-resources` will specify the values provided to `slurm_account`, `slurm_partition` and `runtime` (in minutes) as default resources that all jobs will use. See [this link](https://snakemake.readthedocs.io/en/stable/snakefiles/rules.html) for more information on default resources. Log files will automatically be generated in the `.snakemake` file in the `panel` folder. **NOTE**: if not using SLURM, the option `--cluster` can be used instead of `--slurm` See [this link](https://snakemake.readthedocs.io/en/stable/executing/cluster.html) for more information on using `--cluster` and on executing jobs on clusters in Snakemake in general.
-3. `-t 12:00:00` gives each job a 12-hour time limit. You could go up to 24 hours (i.e. `-t 24:00:00`), but generally, shorter jobs are scheduled more easily than 24-hour jobs. 
+2. `--slurm` after `--snakemake-args` will specify details for submitting your jobs to SLURM. The option `--default-resources` will specify the values provided to `slurm_account`, `slurm_partition` and `runtime` (in minutes) as default resources that all jobs will use. See [this link](https://snakemake.readthedocs.io/en/stable/snakefiles/rules.html) for more information on default resources. Log files will automatically be generated in the `.snakemake` file in the `panel` folder. **NOTE**: if not using SLURM, the option `--cluster` can be used instead of `--slurm` See [this link](https://snakemake.readthedocs.io/en/stable/executing/cluster.html) for more information on using `--cluster` and on executing jobs on clusters in Snakemake in general.
 
 
 If you want to see the set of operations for the job and not actually execute the operations, you can replace the last command with the following:
@@ -99,7 +97,7 @@ scan2 validate
 
 scan2 run \
 --joblimit 300 \
---slurm --default-resources slurm_account=park_contrib slurm_partition=park runtime=2880
+ --snakemake-args '--slurm --default-resources slurm_account=park_contrib slurm_partition=park runtime=2880 --keep-going --max-status-checks-per-second 0.1 ' # --dryrun'
 ```
 
 To explain some of these steps
