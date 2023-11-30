@@ -45,8 +45,8 @@ scan2 -d panel config \
 scan2 -d panel validate
 
 scan2 -d panel \
-    makepanel --joblimit 300 \
-    --snakemake-args '--slurm --default-resources slurm_account=park_contrib slurm_partition=park runtime=2880 --keep-going --max-status-checks-per-second 0.1 ' # --dryrun' \
+        makepanel --joblimit 300 \
+        --snakemake-args '--slurm --default-resources slurm_account=park_contrib slurm_partition=park runtime=2880 --keep-going --max-status-checks-per-second 0.1 ' # --dryrun' \
 ```
 
 The first command initializes your job and creates a folder called `panel`. The second command configures the entire run (essentially, by creating a file called `panel/scan.yaml` which will contain all of the parameters for this run). The third command will make sure the job has been specified correctly. The fourth command will actually run the job. Note a few things about this command. 
@@ -57,8 +57,8 @@ The first command initializes your job and creates a folder called `panel`. The 
 If you want to see the set of operations for the job and not actually execute the operations, you can replace the last command with the following:
 ```
 scan2 -d panel \
-    makepanel --joblimit 1000 \
-    --snakemake-args ’ --dryrun'
+        makepanel --joblimit 1000 \
+        --snakemake-args ’ --dryrun'
 ```
 
 This will just do a dry run, i.e. print out all of the jobs that will be run and exit. 
@@ -96,8 +96,8 @@ scan2 config \
 scan2 validate
 
 scan2 run \
---joblimit 300 \
- --snakemake-args '--slurm --default-resources slurm_account=park_contrib slurm_partition=park runtime=2880 --keep-going --max-status-checks-per-second 0.1 ' # --dryrun'
+        --joblimit 300 \
+        --snakemake-args '--slurm --default-resources slurm_account=park_contrib slurm_partition=park runtime=2880 --keep-going --max-status-checks-per-second 0.1 ' # --dryrun'
 ```
 
 To explain some of these steps
