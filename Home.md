@@ -54,7 +54,10 @@ The first command initializes your job and creates a folder called `panel`. The 
 2. `--slurm` after `--snakemake-args` will specify details for submitting your jobs to SLURM. The option `--default-resources` will specify the values provided to `slurm_account`, `slurm_partition` and `runtime` (in minutes) as default resources that all jobs will use. See [this link](https://snakemake.readthedocs.io/en/stable/snakefiles/rules.html) for more information on default resources. Log files will automatically be generated in the `.snakemake` directory in the `panel` directory. **NOTE**: if not using SLURM, the option `--cluster` can be used instead of `--slurm` with a command of the following format:
 
 ```
-scan2 -d panel makepanel --joblimit 300 --cluster ' sbatch -p park -A park_contrib -c {threads} --mem={resources.mem_mb} -t 6:00:00 -o %logdir/slurm-%A.log' --snakemake-args ' --keep-going --max-status-checks-per-second 0.1'
+scan2 -d panel \
+        makepanel --joblimit 300 \
+        --cluster ' sbatch -p park -A park_contrib -c {threads} --mem={resources.mem_mb} -t 6:00:00 -o %logdir/slurm-%A.log' \
+        --snakemake-args ' --keep-going --max-status-checks-per-second 0.1'
 ```
 
 See [this link](https://snakemake.readthedocs.io/en/stable/executing/cluster.html) for more information on using `--cluster` and on executing jobs on clusters in Snakemake in general.
