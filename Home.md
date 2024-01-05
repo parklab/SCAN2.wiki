@@ -50,7 +50,7 @@ scan2 -d panel \
 ```
 
 The first command initializes your job and creates a folder called `panel`. The second command configures the entire run (essentially, by creating a file called `panel/scan.yaml` which will contain all of the parameters for this run). The third command will make sure the job has been specified correctly. The fourth command will actually run the job. Note a few things about this command. 
-1. `--joblimit 300` will specify the max number of jobs that will be submitted at once. Here, at most 300 jobs will be submitted at once. You could increase this number, but be wary about how many cores your queue can access.
+1. `--joblimit 300` will specify the max number of jobs that will be submitted at once. Here, at most 300 jobs will be submitted at once. You could increase this number, but be wary about how many cores your queue can access. 
 2. `--slurm` after `--snakemake-args` will specify details for submitting your jobs to SLURM. The option `--default-resources` will specify the values provided to `slurm_account`, `slurm_partition` and `runtime` (in minutes) as default resources that all jobs will use. See [this link](https://snakemake.readthedocs.io/en/stable/snakefiles/rules.html) for more information on default resources. Log files will automatically be generated in the `.snakemake` directory in the `panel` directory. **NOTE**: if not using SLURM, the option `--cluster` can be used instead of `--slurm` with a command of the following format:
 
 ```
@@ -62,7 +62,6 @@ scan2 -d panel \
 
 See [this link](https://snakemake.readthedocs.io/en/stable/executing/cluster.html) for more information on using `--cluster` and on executing jobs on clusters in Snakemake in general.
 
-
 If you want to see the set of operations for the job and not actually execute the operations, you can replace the last command with the following:
 ```
 scan2 -d panel \
@@ -71,6 +70,8 @@ scan2 -d panel \
 ```
 
 This will just do a dry run, i.e. print out all of the jobs that will be run and exit. 
+
+NOTE: memory allocation for each job works such that when running the analysis on many single cells, some jobs may fail, as certain genomic regions will require more memory than others. SCAN2 has an option called `--retries' which can be added after --snakemake-args, e.g. `--snakemake-args '--slurm --default-resources slurm_account=park_contrib slurm_partition=park runtime=2880 --keep-going --max-status-checks-per-second 0.1 **--retries 3**' # --dryrun'`. With `--retries 3` added, the program attempts to resubmit each failed job 3 times, each time with a higher memory allocation, hence increasing the chances that all jobs are completed successfully. If jobs are still failing, you may have to modify the associated Snakefiles' resources (e.g. increasing `mem_mb`) manually to ensure completion of jobs. This may take require some trial and error. See [here](https://snakemake.readthedocs.io/en/stable/snakefiles/rules.html#resources) for information on Snakefile resources.
 
 Once you successfully run the job, you will end up with two new files
 ```
