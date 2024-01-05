@@ -75,7 +75,7 @@ NOTE: memory allocation for each job works such that when running the analysis o
  
 ```--snakemake-args '--slurm --default-resources slurm_account=park_contrib slurm_partition=park runtime=2880 --keep-going --max-status-checks-per-second 0.1 --retries 3' # --dryrun'``` 
 
-With `--retries 3` added, the program attempts to resubmit each failed job 3 times, each time with a higher memory allocation, hence increasing the chances that all jobs are completed successfully. If jobs are still failing, you may have to modify the associated Snakefiles' resources (e.g. increasing `mem_mb`) manually to ensure completion of jobs. This may take require some trial and error. See [here](https://snakemake.readthedocs.io/en/stable/snakefiles/rules.html#resources) for information on Snakefile resources.
+With `--retries 3` added, the program attempts to resubmit each failed job 3 times, each time with a higher memory allocation, hence increasing the chances that all jobs are completed successfully. If jobs are still failing, you may have to modify the associated Snakefiles' resources (e.g. increasing `mem_mb`) manually to ensure completion of all jobs. This could require some trial and error. See [here](https://snakemake.readthedocs.io/en/stable/snakefiles/rules.html#resources) for information on Snakefile resources.
 
 Once you successfully run the job, you will end up with two new files
 ```
