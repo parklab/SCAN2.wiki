@@ -66,7 +66,7 @@ If you want to see the set of operations for the job and not actually execute th
 ```
 scan2 -d panel \
         makepanel --joblimit 1000 \
-        --snakemake-args ’ --dryrun'
+        --snakemake-args ' --dryrun'
 ```
 
 This will just do a dry run, i.e. print out all of the jobs that will be run and exit. 
